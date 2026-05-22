@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DO OURO AO VALORANT — Curso Completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #FF4655;
+  --red-dark: #cc2233;
+  --gold: #F0A500;
+  --gold-light: #FFD166;
+  --plat: #78C2D0;
+  --plat-light: #B0E0EA;
+  --diamond: #5B9BD5;
+  --diamond-light: #9FC5E8;
+  --ascendant: #3DBF7A;
+  --ascendant-light: #7FD9A8;
+  --immortal: #C96EBD;
+  --immortal-light: #E0A8DA;
+  --valorant: #FF4655;
+  --bg: #0B0B10;
+  --bg2: #111118;
+  --card: #16161F;
+  --card2: #1C1C26;
+  --border: #252532;
+  --border2: #2E2E3E;
+  --text: #D8D8E8;
+  --muted: #7A7A90;
+  --mono: 'Share Tech Mono', monospace;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(11,11,16,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 52px;
+}
+
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--red);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-right: 32px;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  height: 52px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.nav-links a:hover { color: var(--text); }
+.nav-links a.gold { color: var(--gold); border-bottom-color: var(--gold); }
+.nav-links a.plat { color: var(--plat); border-bottom-color: var(--plat); }
+.nav-links a.diamond { color: var(--diamond); border-bottom-color: var(--diamond); }
+.nav-links a.ascendant { color: var(--ascendant); border-bottom-color: var(--ascendant); }
+.nav-links a.immortal { color: var(--immortal); border-bottom-color: var(--immortal); }
+.nav-links a.valorant { color: var(--red); border-bottom-color: var(--red); }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 24px 60px;
+  overflow: hidden;
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+.hero-glow {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(255,70,85,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,70,85,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,70,85,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: grid-drift 30s linear infinite;
+}
+
+@keyframes grid-drift {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(48px,48px); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,70,85,0.1);
+  border: 1px solid rgba(255,70,85,0.3);
+  border-radius: 2px;
+  padding: 6px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--red);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  position: relative;
+}
+
+.hero h1 .from {
+  display: block;
+  font-size: clamp(28px, 4vw, 52px);
+  color: var(--muted);
+  letter-spacing: 8px;
+  margin-bottom: 4px;
+}
+
+.hero h1 .gold-rank {
+  display: block;
+  font-size: clamp(72px, 14vw, 160px);
+  color: var(--gold);
+  text-shadow: 0 0 80px rgba(240,165,0,0.3);
+  letter-spacing: -2px;
+}
+
+.hero h1 .to {
+  display: block;
+  font-size: clamp(20px, 3vw, 40px);
+  color: var(--muted);
+  letter-spacing: 12px;
+  margin: 8px 0;
+}
+
+.hero h1 .valo-rank {
+  display: block;
+  font-size: clamp(56px, 11vw, 130px);
+  color: var(--red);
+  text-shadow: 0 0 80px rgba(255,70,85,0.3);
+  letter-spacing: -2px;
+}
+
+.hero-tagline {
+  margin-top: 28px;
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 520px;
+  position: relative;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 48px;
+  position: relative;
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  color: var(--red);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.hero-divider {
+  width: 1px;
+  background: var(--border);
+  align-self: stretch;
+}
+
+.rank-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 52px;
+  position: relative;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.rank-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+}
+
+.rank-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+.rank-icon:hover { transform: scale(1.15); }
+
+.rank-icon.gold { border-color: var(--gold); background: rgba(240,165,0,0.1); color: var(--gold); }
+.rank-icon.plat { border-color: var(--plat); background: rgba(120,194,208,0.1); color: var(--plat); }
+.rank-icon.diamond { border-color: var(--diamond); background: rgba(91,155,213,0.1); color: var(--diamond); }
+.rank-icon.ascendant { border-color: var(--ascendant); background: rgba(61,191,122,0.1); color: var(--ascendant); }
+.rank-icon.immortal { border-color: var(--immortal); background: rgba(201,110,189,0.1); color: var(--immortal); }
+.rank-icon.valorant { border-color: var(--red); background: rgba(255,70,85,0.15); color: var(--red); width: 58px; height: 58px; font-size: 22px; box-shadow: 0 0 20px rgba(255,70,85,0.2); }
+
+.rank-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.rank-label.gold { color: var(--gold); }
+.rank-label.plat { color: var(--plat); }
+.rank-label.diamond { color: var(--diamond); }
+.rank-label.ascendant { color: var(--ascendant); }
+.rank-label.immortal { color: var(--immortal); }
+.rank-label.valorant { color: var(--red); }
+
+.rank-arrow {
+  color: var(--border2);
+  font-size: 20px;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.here-tag {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: #000;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* ─── SECTIONS ─── */
+.section {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.section-header {
+  margin-bottom: 48px;
+}
+
+.section-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--red);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 6vw, 72px);
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -1px;
+}
+
+.section-subtitle {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 540px;
+  font-weight: 300;
+}
+
+/* ─── MODULE ─── */
+.module {
+  margin-bottom: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.module-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.module-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 48px;
+  line-height: 1;
+  opacity: 0.15;
+  min-width: 56px;
+}
+
+.module-meta { flex: 1; }
+
+.module-rank-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.module-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+}
+
+.module-body {
+  padding: 28px;
+}
+
+/* ─── RANK ACCENT COLORS ─── */
+.module.gold-mod { border-left: 3px solid var(--gold); }
+.module.gold-mod .module-num { color: var(--gold); }
+.module.plat-mod { border-left: 3px solid var(--plat); }
+.module.plat-mod .module-num { color: var(--plat); }
+.module.diamond-mod { border-left: 3px solid var(--diamond); }
+.module.diamond-mod .module-num { color: var(--diamond); }
+.module.ascendant-mod { border-left: 3px solid var(--ascendant); }
+.module.ascendant-mod .module-num { color: var(--ascendant); }
+.module.immortal-mod { border-left: 3px solid var(--immortal); }
+.module.immortal-mod .module-num { color: var(--immortal); }
+.module.valo-mod { border-left: 3px solid var(--red); box-shadow: 0 0 40px rgba(255,70,85,0.07); }
+.module.valo-mod .module-num { color: var(--red); }
+
+/* ─── CONTENT COMPONENTS ─── */
+.tip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.tip-card {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 18px;
+}
+
+.tip-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.tip-card.plat-tip .tip-title { color: var(--plat-light); }
+.tip-card.diamond-tip .tip-title { color: var(--diamond-light); }
+.tip-card.asc-tip .tip-title { color: var(--ascendant-light); }
+.tip-card.immortal-tip .tip-title { color: var(--immortal-light); }
+.tip-card.valo-tip .tip-title { color: var(--red); }
+
+.tip-text {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.callout {
+  background: rgba(255,70,85,0.06);
+  border: 1px solid rgba(255,70,85,0.18);
+  border-radius: 3px;
+  padding: 18px 22px;
+  margin: 20px 0;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.callout-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.callout-body { font-size: 14px; line-height: 1.7; color: #c0c0d4; }
+.callout-body strong { color: var(--red); font-weight: 600; }
+
+.callout.gold-call { background: rgba(240,165,0,0.06); border-color: rgba(240,165,0,0.2); }
+.callout.gold-call .callout-body strong { color: var(--gold-light); }
+.callout.plat-call { background: rgba(120,194,208,0.06); border-color: rgba(120,194,208,0.2); }
+.callout.plat-call .callout-body strong { color: var(--plat-light); }
+.callout.diamond-call { background: rgba(91,155,213,0.06); border-color: rgba(91,155,213,0.2); }
+.callout.diamond-call .callout-body strong { color: var(--diamond-light); }
+.callout.asc-call { background: rgba(61,191,122,0.06); border-color: rgba(61,191,122,0.2); }
+.callout.asc-call .callout-body strong { color: var(--ascendant-light); }
+.callout.immortal-call { background: rgba(201,110,189,0.06); border-color: rgba(201,110,189,0.2); }
+.callout.immortal-call .callout-body strong { color: var(--immortal-light); }
+
+.diagram-box {
+  background: #08080d;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 24px;
+  margin: 24px 0;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.diagram-box svg { max-width: 100%; }
+
+.steps { margin: 24px 0; }
+
+.step {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 0;
+}
+
+.step-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  background: var(--card);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.step-dot.filled { background: var(--red); }
+
+.step-connector {
+  width: 1px;
+  flex: 1;
+  min-height: 24px;
+  background: var(--border2);
+}
+
+.step-body { padding-bottom: 28px; flex: 1; }
+
+.step-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.step-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ─── TABLES ─── */
+.table-wrap {
+  overflow-x: auto;
+  margin: 24px 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+
+th {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 12px 16px;
+  text-align: left;
+  background: var(--card2);
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: #b8b8cc;
+  line-height: 1.55;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.badge-red { background: rgba(255,70,85,0.15); color: var(--red); }
+.badge-blue { background: rgba(91,155,213,0.15); color: var(--diamond); }
+.badge-gold { background: rgba(240,165,0,0.15); color: var(--gold-light); }
+.badge-green { background: rgba(61,191,122,0.15); color: var(--ascendant); }
+.badge-purple { background: rgba(201,110,189,0.15); color: var(--immortal); }
+
+/* ─── CHECKLIST ─── */
+.checklist { list-style: none; }
+.checklist li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 14px;
+  color: #b0b0c8;
+  line-height: 1.55;
+  align-items: flex-start;
+}
+.check-icon { color: var(--ascendant); flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+
+/* ─── AGENT GRID ─── */
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.agent-card {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 16px;
+}
+
+.agent-role {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.agent-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.agent-tip {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ─── MAP CARD ─── */
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.map-card {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 18px;
+}
+
+.map-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.map-diff {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+.map-diff.easy { background: rgba(61,191,122,0.15); color: var(--ascendant); }
+.map-diff.mid { background: rgba(240,165,0,0.15); color: var(--gold-light); }
+.map-diff.hard { background: rgba(255,70,85,0.15); color: var(--red); }
+
+.map-tip { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+/* ─── MENTAL HEALTH SECTION ─── */
+.mental-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.mental-card {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 20px;
+  text-align: center;
+}
+
+.mental-icon { font-size: 32px; margin-bottom: 10px; }
+
+.mental-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.mental-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ─── TWO COL ─── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 24px 0;
+}
+
+@media (max-width: 640px) {
+  .two-col { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+  .rank-path { gap: 4px; }
+}
+
+/* ─── DIVIDER ─── */
+.rank-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2), transparent);
+  margin: 0;
+}
+
+.rank-divider::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border2);
+}
+
+/* ─── HIGHLIGHT BOX ─── */
+.highlight-box {
+  background: rgba(255,70,85,0.05);
+  border: 1px solid rgba(255,70,85,0.15);
+  border-left: 3px solid var(--red);
+  border-radius: 3px;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+
+.highlight-box h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.highlight-box p { font-size: 14px; color: #b0b0c8; line-height: 1.7; }
+
+.highlight-box.gold-box { background: rgba(240,165,0,0.05); border-color: rgba(240,165,0,0.15); border-left-color: var(--gold); }
+.highlight-box.gold-box h4 { color: var(--gold-light); }
+.highlight-box.plat-box { background: rgba(120,194,208,0.05); border-color: rgba(120,194,208,0.15); border-left-color: var(--plat); }
+.highlight-box.plat-box h4 { color: var(--plat-light); }
+.highlight-box.diamond-box { background: rgba(91,155,213,0.05); border-color: rgba(91,155,213,0.15); border-left-color: var(--diamond); }
+.highlight-box.diamond-box h4 { color: var(--diamond-light); }
+.highlight-box.asc-box { background: rgba(61,191,122,0.05); border-color: rgba(61,191,122,0.15); border-left-color: var(--ascendant); }
+.highlight-box.asc-box h4 { color: var(--ascendant-light); }
+.highlight-box.immortal-box { background: rgba(201,110,189,0.05); border-color: rgba(201,110,189,0.15); border-left-color: var(--immortal); }
+.highlight-box.immortal-box h4 { color: var(--immortal-light); }
+
+/* ─── PROGRESS BAR ─── */
+.progress-item { margin: 10px 0; }
+.progress-label { display: flex; justify-content: space-between; font-size: 13px; color: #b0b0c8; margin-bottom: 5px; }
+.progress-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 2px; }
+
+/* ─── SENSITIVITY CALCULATOR ─── */
+.calc-box {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.calc-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.calc-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 560px) { .calc-inputs { grid-template-columns: 1fr; } }
+
+.calc-field label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-family: var(--mono);
+}
+
+.calc-field input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.calc-field input:focus { border-color: var(--red); }
+
+.calc-result {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.calc-result span { color: var(--red); font-size: 22px; font-weight: 700; }
+
+/* ─── FOOTER ─── */
+footer {
+  text-align: center;
+  padding: 48px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+  background: var(--bg2);
+}
+
+footer .valo-text { color: var(--red); font-weight: 600; }
+footer .version { font-family: var(--mono); font-size: 10px; margin-top: 8px; color: var(--border2); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fade-up 0.6s ease both;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <a class="nav-logo" href="#">V//RANK</a>
+  <ul class="nav-links">
+    <li><a href="#ouro" class="gold">◆ Ouro</a></li>
+    <li><a href="#platina" class="plat">◆ Platina</a></li>
+    <li><a href="#diamante" class="diamond">◆ Diamante</a></li>
+    <li><a href="#ascendente" class="ascendant">◆ Ascendente</a></li>
+    <li><a href="#imortal" class="immortal">◆ Imortal</a></li>
+    <li><a href="#valorant-rank" class="valorant">◆ Valorant</a></li>
+    <li><a href="#agentes">Agentes</a></li>
+    <li><a href="#mapas">Mapas</a></li>
+    <li><a href="#mentalidade">Mental</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-noise"></div>
+
+  <div class="hero-badge">// Guia Definitivo de Ranked 2024</div>
+
+  <h1>
+    <span class="from">Do</span>
+    <span class="gold-rank">Ouro</span>
+    <span class="to">ao</span>
+    <span class="valo-rank">Valorant</span>
+  </h1>
+
+  <p class="hero-tagline">O guia mais completo em português para subir de rank — mecânicas, estratégia, mentalidade e tudo mais que você precisa saber.</p>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">12</div>
+      <div class="hero-stat-label">Módulos</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">5</div>
+      <div class="hero-stat-label">Ranks</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">100%</div>
+      <div class="hero-stat-label">PT-BR</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">∞</div>
+      <div class="hero-stat-label">Melhoria</div>
+    </div>
+  </div>
+
+  <div class="rank-path">
+    <div class="rank-node" style="position:relative">
+      <div style="position:absolute; top:-28px; left:50%; transform:translateX(-50%)">
+        <span class="here-tag">Você está aqui</span>
+      </div>
+      <div class="rank-icon gold">◆</div>
+      <span class="rank-label gold">Ouro</span>
+    </div>
+    <div class="rank-arrow">›</div>
+    <div class="rank-node">
+      <div class="rank-icon plat">◆</div>
+      <span class="rank-label plat">Platina</span>
+    </div>
+    <div class="rank-arrow">›</div>
+    <div class="rank-node">
+      <div class="rank-icon diamond">◇</div>
+      <span class="rank-label diamond">Diamante</span>
+    </div>
+    <div class="rank-arrow">›</div>
+    <div class="rank-node">
+      <div class="rank-icon ascendant">▲</div>
+      <span class="rank-label ascendant">Ascendente</span>
+    </div>
+    <div class="rank-arrow">›</div>
+    <div class="rank-node">
+      <div class="rank-icon immortal">★</div>
+      <span class="rank-label immortal">Imortal</span>
+    </div>
+    <div class="rank-arrow">›</div>
+    <div class="rank-node">
+      <div class="rank-icon valorant">V</div>
+      <span class="rank-label valorant">Valorant</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SEÇÃO OURO
+═══════════════════════════════════════════════════════ -->
+<div class="rank-divider"></div>
+<section class="section" id="ouro">
+  <div class="section-header">
+    <div class="section-tag">// Módulo 01</div>
+    <h2 class="section-title" style="color: var(--gold)">Saindo do Ouro</h2>
+    <p class="section-subtitle">No Ouro, o problema raramente é falta de habilidade — é falta de consistência e fundamentos sólidos.</p>
+  </div>
+
+  <!-- M1: MIRA -->
+  <div class="module gold-mod">
+    <div class="module-head">
+      <div class="module-num">01</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Ouro → Platina · Fundamentos</div>
+        <div class="module-title">Mira — A Base que Resolve 60% dos Problemas</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="diagram-box">
+        <svg width="640" height="220" viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="220" fill="#08080d" rx="4"/>
+
+          <!-- CROSSHAIR RUIM -->
+          <text x="160" y="24" font-size="11" fill="#FF4655" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" letter-spacing="3">CROSSHAIR RUIM</text>
+
+          <!-- ambiente: parede + chão -->
+          <rect x="30" y="50" width="260" height="150" fill="#0e0e18" rx="2"/>
+          <rect x="30" y="155" width="260" height="45" fill="#12121e"/>
+          <text x="160" y="172" font-size="9" fill="#333" text-anchor="middle" font-family="sans-serif">CHÃO</text>
+
+          <!-- wall -->
+          <rect x="220" y="50" width="14" height="105" fill="#1e1e2e"/>
+
+          <!-- player ruim -->
+          <circle cx="100" cy="110" r="16" fill="#1a1a2a" stroke="#2a2a3a" stroke-width="1.5"/>
+          <rect x="88" y="124" width="24" height="38" rx="3" fill="#1a1a2a" stroke="#2a2a3a" stroke-width="1.5"/>
+
+          <!-- mira apontada para baixo -->
+          <line x1="108" y1="120" x2="218" y2="152" stroke="#FF4655" stroke-width="2" stroke-dasharray="5,3"/>
+          <circle cx="220" cy="153" r="5" fill="none" stroke="#FF4655" stroke-width="1.5"/>
+          <line x1="214" y1="153" x2="221" y2="153" stroke="#FF4655" stroke-width="1.5"/>
+          <line x1="223" y1="153" x2="230" y2="153" stroke="#FF4655" stroke-width="1.5"/>
+          <line x1="220" y1="146" x2="220" y2="153" stroke="#FF4655" stroke-width="1.5"/>
+          <line x1="220" y1="157" x2="220" y2="164" stroke="#FF4655" stroke-width="1.5"/>
+
+          <text x="160" y="212" font-size="9.5" fill="#FF4655" text-anchor="middle" font-family="sans-serif">Mira no chão → reação lenta → headshot impossível</text>
+
+          <!-- DIVISOR -->
+          <line x1="320" y1="30" x2="320" y2="200" stroke="#1e1e2e" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+          <!-- CROSSHAIR BOM -->
+          <text x="480" y="24" font-size="11" fill="#3DBF7A" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" letter-spacing="3">CROSSHAIR CORRETO</text>
+
+          <!-- ambiente bom -->
+          <rect x="350" y="50" width="260" height="150" fill="#0e0e18" rx="2"/>
+          <rect x="350" y="155" width="260" height="45" fill="#12121e"/>
+
+          <!-- wall bom -->
+          <rect x="540" y="50" width="14" height="105" fill="#1e1e2e"/>
+
+          <!-- inimigo atrás da parede -->
+          <circle cx="556" cy="88" r="12" fill="#FF4655" opacity="0.85"/>
+          <rect x="548" y="98" width="16" height="28" rx="2" fill="#c0392b" opacity="0.85"/>
+
+          <!-- player bom -->
+          <circle cx="420" cy="110" r="16" fill="#1a1a2a" stroke="#2a2a3a" stroke-width="1.5"/>
+          <rect x="408" y="124" width="24" height="38" rx="3" fill="#1a1a2a" stroke="#2a2a3a" stroke-width="1.5"/>
+
+          <!-- mira na cabeça -->
+          <line x1="428" y1="106" x2="548" y2="88" stroke="#3DBF7A" stroke-width="2"/>
+          <circle cx="553" cy="87" r="5" fill="none" stroke="#3DBF7A" stroke-width="1.5"/>
+          <line x1="547" y1="87" x2="554" y2="87" stroke="#3DBF7A" stroke-width="1.5"/>
+          <line x1="556" y1="87" x2="563" y2="87" stroke="#3DBF7A" stroke-width="1.5"/>
+          <line x1="553" y1="80" x2="553" y2="87" stroke="#3DBF7A" stroke-width="1.5"/>
+          <line x1="553" y1="91" x2="553" y2="98" stroke="#3DBF7A" stroke-width="1.5"/>
+
+          <!-- annotation head level -->
+          <line x1="565" y1="88" x2="600" y2="88" stroke="#F0A500" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="605" y="91" font-size="9" fill="#F0A500" font-family="sans-serif">cabeça</text>
+
+          <text x="480" y="212" font-size="9.5" fill="#3DBF7A" text-anchor="middle" font-family="sans-serif">Mira pré-apontada → 1 clique = headshot</text>
+        </svg>
+      </div>
+
+      <div class="tip-grid">
+        <div class="tip-card">
+          <div class="tip-title">🎯 Crosshair Placement</div>
+          <div class="tip-text">Mire sempre onde a cabeça do inimigo estaria se ele aparecesse agora. Enquanto você anda pela Ascent, sua mira deve estar na altura da cabeça de onde saem os ângulos — jamais olhando para o chão.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-title">⏹️ Counter-Strafing</div>
+          <div class="tip-text">Pressione a tecla oposta (A→D ou D→A) antes de atirar para parar o personagem. Atirar em movimento aumenta o spread em até 300%. Pare, depois atira — especialmente com Vandal.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-title">🖱️ Sensibilidade Ideal</div>
+          <div class="tip-text">eDPI entre 200–400 (sens × DPI do mouse). Abaixo disso você ganha controle de micro-ajuste mas perde velocidade em flicks. Acima disso, a precisão cai muito. Não mude a sens toda semana.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-title">📐 Ângulos de 1 vs 1</div>
+          <div class="tip-text">Nunca abra dois ângulos ao mesmo tempo. Limite sua exposição: peque por apenas 1 canto de cada vez, limpe-o e avance. No Ouro, muitos morrem por expor o corpo para dois ângulos simultaneamente.</div>
+        </div>
+      </div>
+
+      <!-- Calculadora de eDPI -->
+      <div class="calc-box">
+        <div class="calc-title">// Calculadora de eDPI</div>
+        <div class="calc-inputs">
+          <div class="calc-field">
+            <label>DPI do Mouse</label>
+            <input type="number" id="dpi" value="800" min="100" max="3200" oninput="calcEdpi()">
+          </div>
+          <div class="calc-field">
+            <label>In-game Sens</label>
+            <input type="number" id="sens" value="0.35" step="0.05" min="0.1" max="2" oninput="calcEdpi()">
+          </div>
+          <div class="calc-field">
+            <label>eDPI = DPI × Sens</label>
+            <input type="number" id="edpi-out" readonly value="280" style="cursor:default; color: var(--red);">
+          </div>
+        </div>
+        <div class="calc-result" id="edpi-rating">
+          eDPI: <span>280</span> — <em>Excelente! Dentro da faixa recomendada (200–400).</em>
+        </div>
+      </div>
+
+      <div class="diagram-box">
+        <svg width="560" height="150" viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg">
+          <rect width="560" height="150" fill="#08080d" rx="4"/>
+          <text x="280" y="22" font-size="11" fill="#555" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" letter-spacing="3">COUNTER-STRAFING — SEQUÊNCIA CORRETA</text>
+
+          <!-- Timeline -->
+          <line x1="40" y1="85" x2="520" y2="85" stroke="#252532" stroke-width="1.5"/>
+
+          <!-- Step 1: Moving -->
+          <rect x="40" y="60" width="100" height="40" rx="3" fill="#1a1a10" stroke="#F0A500" stroke-width="1.5"/>
+          <text x="90" y="82" font-size="11" fill="#F0A500" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">MOVENDO →</text>
+          <text x="90" y="115" font-size="9" fill="#555" text-anchor="middle" font-family="sans-serif">tecla D pressionada</text>
+
+          <!-- Arrow -->
+          <path d="M 140 85 L 165 85" stroke="#333" stroke-width="2" marker-end="url(#arr3)"/>
+
+          <!-- Step 2: Counter strafe -->
+          <rect x="165" y="60" width="120" height="40" rx="3" fill="#1a0a0a" stroke="#FF4655" stroke-width="1.5"/>
+          <text x="225" y="82" font-size="11" fill="#FF4655" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">TOCA A ← </text>
+          <text x="225" y="115" font-size="9" fill="#555" text-anchor="middle" font-family="sans-serif">neutraliza inércia</text>
+
+          <!-- Arrow -->
+          <path d="M 285 85 L 310 85" stroke="#333" stroke-width="2" marker-end="url(#arr3)"/>
+
+          <!-- Step 3: Stopped -->
+          <rect x="310" y="60" width="100" height="40" rx="3" fill="#0a1a0a" stroke="#3DBF7A" stroke-width="1.5"/>
+          <text x="360" y="82" font-size="11" fill="#3DBF7A" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">PARADO</text>
+          <text x="360" y="115" font-size="9" fill="#555" text-anchor="middle" font-family="sans-serif">spread mínimo</text>
+
+          <!-- Arrow -->
+          <path d="M 410 85 L 435 85" stroke="#333" stroke-width="2" marker-end="url(#arr3)"/>
+
+          <!-- Step 4: Shoot -->
+          <rect x="435" y="60" width="80" height="40" rx="3" fill="#200a0d" stroke="#FF4655" stroke-width="2"/>
+          <text x="475" y="82" font-size="11" fill="#FF4655" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">ATIRA 🔫</text>
+          <text x="475" y="115" font-size="9" fill="#3DBF7A" text-anchor="middle" font-family="sans-serif">headshot!</text>
+
+          <defs>
+            <marker id="arr3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="#444"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="callout gold-call">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body"><strong>Rotina de Aquecimento:</strong> 10 min no Range antes de qualquer ranked. Alterne entre <strong>flick shots</strong> (mira rápida nos bots que aparecem) e <strong>tracking</strong> (manter a mira em bots em movimento). Isso aquece os neurônios motores específicos que você usa no jogo real.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2: ECONOMIA -->
+  <div class="module gold-mod">
+    <div class="module-head">
+      <div class="module-num">02</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Ouro → Platina · Gestão de Créditos</div>
+        <div class="module-title">Economia — Nunca Perca Dinheiro à Toa</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="diagram-box">
+        <svg width="640" height="230" viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="230" fill="#08080d" rx="4"/>
+          <text x="320" y="24" font-size="11" fill="#555" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" letter-spacing="3">FLUXO DE DECISÃO ECONÔMICA</text>
+
+          <!-- Round 1 -->
+          <rect x="20" y="40" width="110" height="70" rx="3" fill="#1a160a" stroke="#F0A500" stroke-width="1.5"/>
+          <text x="75" y="62" font-size="10" fill="#F0A500" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">PISTOL</text>
+          <text x="75" y="76" font-size="8.5" fill="#888" text-anchor="middle" font-family="sans-serif">Classic = free</text>
+          <text x="75" y="89" font-size="8.5" fill="#888" text-anchor="middle" font-family="sans-serif">Sheriff = 800cr</text>
+          <text x="75" y="102" font-size="8.5" fill="#888" text-anchor="middle" font-family="sans-serif">Ghost = 500cr</text>
+
+          <!-- arrows from R1 -->
+          <path d="M130 65 L155 55" stroke="#3DBF7A" stroke-width="1.5"/>
+          <text x="145" y="54" font-size="8" fill="#3DBF7A" font-family="sans-serif">ganhou</text>
+          <path d="M130 80 L155 105" stroke="#FF4655" stroke-width="1.5"/>
+          <text x="138" y="100" font-size="8" fill="#FF4655" font-family="sans-serif">perdeu</text>
+
+          <!-- WIN path: full buy -->
+          <rect x="155" y="35" width="120" height="60" rx="3" fill="#0a1a0a" stroke="#3DBF7A" stroke-width="1.5"/>
+          <text x="215" y="55" font-size="10" fill="#3DBF7A" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">FULL BUY</text>
+          <text x="215" y="69" font-size="8.5" fill="#888" text-anchor="middle" font-family="sans-serif">Vandal/Phantom</text>
+          <text x="215" y="82" font-size="8.5" fill="#888" text-anchor="middle" font-family="sans-serif">Armor + Util</text>
+
+          <!-- LOSE path: eco -->
+          <rect x="155" y="110" width="120" height="60" rx="3" fill="#1a0a0a" stroke="#FF4655" stroke-width="1.5"/>
+          <text x="215" y="130" font-size="10" fill="#FF4655" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">ECO</text>
+          <text x="215" y="144" font-size="8.5" fill="#888" text-anchor="middle" font-family="sans-serif">Apenas pistola</text>
+          <text x="215" y="157" font-size="8.5" fill="#888" text-anchor="middle" font-family="sans-serif">sem armor</text>
+
+          <!-- arrows to round 3 -->
+          <path d="M275 65 L310 85" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <path d="M275 140 L310 120" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <!-- Round 3+: full buy box -->
+          <rect x="310" y="55" width="200" height="130" rx="3" fill="#12121e" stroke="#5B9BD5" stroke-width="1.5"/>
+          <text x="410" y="78" font-size="11" fill="#5B9BD5" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">ROUND 3+ — OBJETIVO IDEAL</text>
+
+          <rect x="325" y="90" width="32" height="10" rx="1" fill="#3DBF7A" opacity="0.25"/>
+          <text x="365" y="99" font-size="8.5" fill="#ccc" font-family="sans-serif">Rifle (Vandal/Phantom): 2900cr</text>
+          <rect x="325" y="107" width="20" height="14" rx="1" fill="#78C2D0" opacity="0.3"/>
+          <text x="365" y="117" font-size="8.5" fill="#ccc" font-family="sans-serif">Armor Pesada: 1000cr</text>
+          <circle cx="335" cy="132" r="7" fill="#F0A500" opacity="0.25" stroke="#F0A500" stroke-width="1"/>
+          <text x="365" y="135" font-size="8.5" fill="#ccc" font-family="sans-serif">Utilitários: 200–400cr</text>
+          <line x1="325" y1="148" x2="495" y2="148" stroke="#252532" stroke-width="1"/>
+          <text x="410" y="164" font-size="9" fill="#F0A500" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">TOTAL: ~4100–4300cr</text>
+          <text x="410" y="178" font-size="8" fill="#555" text-anchor="middle" font-family="sans-serif">nunca force buy se o time vai de eco</text>
+
+          <!-- Semi buy box -->
+          <rect x="530" y="55" width="95" height="130" rx="3" fill="#12121e" stroke="#7A7A90" stroke-width="1"/>
+          <text x="577" y="78" font-size="10" fill="#888" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">SEMI BUY</text>
+          <text x="577" y="96" font-size="8" fill="#666" text-anchor="middle" font-family="sans-serif">Bulldog</text>
+          <text x="577" y="109" font-size="8" fill="#666" text-anchor="middle" font-family="sans-serif">ou Spectre</text>
+          <text x="577" y="122" font-size="8" fill="#666" text-anchor="middle" font-family="sans-serif">+ Armor Leve</text>
+          <text x="577" y="140" font-size="8.5" fill="#F0A500" text-anchor="middle" font-family="sans-serif">~2500cr</text>
+          <text x="577" y="172" font-size="7.5" fill="#444" text-anchor="middle" font-family="sans-serif">se créditos</text>
+          <text x="577" y="182" font-size="7.5" fill="#444" text-anchor="middle" font-family="sans-serif">insuficientes</text>
+        </svg>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de Compra</th>
+              <th>O que Comprar</th>
+              <th>Custo Estimado</th>
+              <th>Quando Usar</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Full Buy</strong></td>
+              <td>Vandal/Phantom + Armor Pesada + Util</td>
+              <td>~4100cr</td>
+              <td>Quando o time todo pode full buy</td>
+              <td><span class="badge badge-green">Ideal</span></td>
+            </tr>
+            <tr>
+              <td><strong>Semi Buy</strong></td>
+              <td>Bulldog/Spectre + Armor Leve</td>
+              <td>~2200–2600cr</td>
+              <td>Time não está em eco, mas créditos apertados</td>
+              <td><span class="badge badge-gold">OK</span></td>
+            </tr>
+            <tr>
+              <td><strong>Eco</strong></td>
+              <td>Classic ou Ghost, sem armor</td>
+              <td>0–800cr</td>
+              <td>Time em eco / salvar para próximo round</td>
+              <td><span class="badge badge-blue">Salvar</span></td>
+            </tr>
+            <tr>
+              <td><strong>Force Buy</strong></td>
+              <td>Spectre/Marshal + Armor Leve</td>
+              <td>~1800–2000cr</td>
+              <td>Placar crítico, precisar da vitória agora</td>
+              <td><span class="badge badge-red">Arriscado</span></td>
+            </tr>
+            <tr>
+              <td><strong>Pistol Round</strong></td>
+              <td>Classic + Util ou Sheriff agressivo</td>
+              <td>0–800cr</td>
+              <td>Rounds 1 e 13</td>
+              <td><span class="badge badge-gold">Obrigatório</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box gold-box">
+        <h4>Erro mais comum no Ouro</h4>
+        <p>Um jogador força buy sozinho enquanto o resto do time vai de eco. Resultado: o time perde o round, mas o jogador que forçou "murcha" na próxima rodada por não ter créditos. <strong>Sempre pergunte ao time antes de comprar.</strong> Se 3+ pessoas vão de eco, você também vai.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3: COMUNICAÇÃO -->
+  <div class="module gold-mod">
+    <div class="module-head">
+      <div class="module-num">03</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Ouro → Platina · Comunicação</div>
+        <div class="module-title">Comunicação — Callouts que Ganham Rounds</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="two-col">
+        <div>
+          <div class="highlight-box gold-box">
+            <h4>Comunicação Eficiente</h4>
+            <p>Callouts precisam ser curtos, diretos e acionáveis. "1 na caixa do A" é melhor que um parágrafo descrevendo o que aconteceu.</p>
+          </div>
+          <div class="tip-grid" style="grid-template-columns: 1fr; gap: 12px; margin-top: 0;">
+            <div class="tip-card">
+              <div class="tip-title">✅ Bom Callout</div>
+              <div class="tip-text">"2 no B" • "Flash no A short" • "1 rotou, A livre" • "Spike no B default" • "Last em mid" • "Planting A"</div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-title">❌ Mau Callout</div>
+              <div class="tip-text">"Cara, tem um cara aí do lado esquerdo perto daquele negócio que fica na beirada sabe? Cuidado!" • Gritar no mic • Tilt verbal após mortes</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="tip-grid" style="grid-template-columns: 1fr; gap: 12px; margin: 0;">
+            <div class="tip-card">
+              <div class="tip-title">📍 Callouts Essenciais (Toda Partida)</div>
+              <div class="tip-text">
+                <strong style="color:#fff">Spike:</strong> "Planted A" / "Planted B"<br>
+                <strong style="color:#fff">Eliminações:</strong> "1 down A" / "2 down B"<br>
+                <strong style="color:#fff">Posições:</strong> nome do ângulo/área<br>
+                <strong style="color:#fff">Infos de rotação:</strong> "Rotando B" / "A clear"<br>
+                <strong style="color:#fff">Utilidades:</strong> "Flash out" / "Smoke A long"
+              </div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-title">🎙️ Quando Não Falar</div>
+              <div class="tip-text">Não comente suas mortes. Não critique teammate após um erro. Não faça callouts sobre o que o time deveria ter feito. Isso tilta o time e tira o foco. Silêncio produtivo > texto emocional.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SEÇÃO PLATINA
+═══════════════════════════════════════════════════════ -->
+<div class="rank-divider"></div>
+<section class="section" id="platina">
+  <div class="section-header">
+    <div class="section-tag">// Módulo 02</div>
+    <h2 class="section-title" style="color: var(--plat)">Dominando a Platina</h2>
+    <p class="section-subtitle">Platina é onde começa a consciência tática. Quem entende o mapa melhor que o adversário vence — não necessariamente quem tem melhor mira.</p>
+  </div>
+
+  <!-- M4: MAPA -->
+  <div class="module plat-mod">
+    <div class="module-head">
+      <div class="module-num">04</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Platina → Diamante · Controle de Mapa</div>
+        <div class="module-title">Leitura de Mapa &amp; Posicionamento</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="diagram-box">
+        <svg width="640" height="270" viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="270" fill="#08080d" rx="4"/>
+          <text x="320" y="24" font-size="11" fill="#555" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" letter-spacing="3">POSICIONAMENTO DEFENSIVO — COBERTURA DE ÂNGULOS</text>
+
+          <!-- MAP LAYOUT -->
+          <rect x="30" y="38" width="580" height="220" rx="3" fill="#0e0e1a" stroke="#1e1e2e" stroke-width="1.5"/>
+
+          <!-- Site A -->
+          <rect x="410" y="50" width="180" height="110" rx="2" fill="#111118" stroke="#78C2D0" stroke-width="1.5"/>
+          <text x="500" y="70" font-size="11" fill="#78C2D0" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">SITE A</text>
+          <!-- boxes/cover -->
+          <rect x="420" y="90" width="28" height="28" fill="#1a1a2a" stroke="#252532"/>
+          <rect x="540" y="80" width="36" height="48" fill="#1a1a2a" stroke="#252532"/>
+          <rect x="420" y="130" width="50" height="20" fill="#1a1a2a" stroke="#252532"/>
+          <!-- spike zone -->
+          <rect x="465" y="105" width="32" height="22" rx="1" fill="rgba(120,194,208,0.08)" stroke="#78C2D0" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="481" y="119" font-size="7" fill="#78C2D0" text-anchor="middle">SPIKE</text>
+
+          <!-- A short -->
+          <rect x="240" y="50" width="170" height="50" rx="2" fill="#0d0d16" stroke="#252532"/>
+          <text x="325" y="80" font-size="9" fill="#333" text-anchor="middle" font-family="sans-serif">A SHORT</text>
+
+          <!-- A long -->
+          <rect x="240" y="110" width="170" height="60" rx="2" fill="#0d0d16" stroke="#252532"/>
+          <text x="325" y="145" font-size="9" fill="#333" text-anchor="middle" font-family="sans-serif">A LONG</text>
+
+          <!-- Spawn atk -->
+          <rect x="40" y="50" width="190" height="120" rx="2" fill="#0d0d16" stroke="#252532"/>
+          <text x="135" y="115" font-size="9" fill="#333" text-anchor="middle" font-family="sans-serif">SPAWN ATACANTES</text>
+
+          <!-- Def spawn -->
+          <rect x="40" y="190" width="570" height="55" rx="2" fill="#0d0d16" stroke="#252532"/>
+          <text x="325" y="222" font-size="9" fill="#333" text-anchor="middle" font-family="sans-serif">SPAWN DEFENSORES</text>
+
+          <!-- RUIM: 2 no mesmo lugar -->
+          <text x="80" y="44" font-size="9" fill="#FF4655" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">❌ STACK = 0 INFO</text>
+          <circle cx="445" cy="105" r="11" fill="#FF4655" opacity="0.9"/>
+          <text x="445" y="109" font-size="7.5" fill="#fff" text-anchor="middle" font-weight="700">D1</text>
+          <circle cx="462" cy="120" r="11" fill="#FF4655" opacity="0.7"/>
+          <text x="462" y="124" font-size="7.5" fill="#fff" text-anchor="middle" font-weight="700">D2</text>
+
+          <!-- CERTO: split -->
+          <text x="500" y="44" font-size="9" fill="#3DBF7A" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">✓ COBERTURA SPLIT</text>
+          <circle cx="380" cy="68" r="11" fill="#3DBF7A" opacity="0.9"/>
+          <text x="380" y="72" font-size="7.5" fill="#000" text-anchor="middle" font-weight="700">D1</text>
+          <circle cx="375" cy="138" r="11" fill="#3DBF7A" opacity="0.9"/>
+          <text x="375" y="142" font-size="7.5" fill="#000" text-anchor="middle" font-weight="700">D2</text>
+          <!-- vision lines -->
+          <line x1="391" y1="68" x2="408" y2="65" stroke="#3DBF7A" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.7"/>
+          <line x1="386" y1="138" x2="410" y2="140" stroke="#3DBF7A" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.7"/>
+          <text x="600" y="72" font-size="8" fill="#3DBF7A" text-anchor="middle" font-family="sans-serif">Cobre Short</text>
+          <text x="600" y="148" font-size="8" fill="#3DBF7A" text-anchor="middle" font-family="sans-serif">Cobre Long</text>
+          <line x1="410" y1="68" x2="590" y2="68" stroke="#3DBF7A" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+          <line x1="410" y1="140" x2="590" y2="140" stroke="#3DBF7A" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+
+          <!-- ATK entry -->
+          <circle cx="85" cy="85" r="11" fill="#F0A500" opacity="0.9"/>
+          <text x="85" y="89" font-size="7.5" fill="#000" text-anchor="middle" font-weight="700">ATK</text>
+          <path d="M 96 82 L 240 75" stroke="#F0A500" stroke-width="1.5" stroke-dasharray="5,3" fill="none" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <div class="tip-grid">
+        <div class="tip-card plat-tip">
+          <div class="tip-title">🗺️ Controle de Mid</div>
+          <div class="tip-text">No Platina, times que dominam o meio do mapa ganham muito mais rounds. O mid dá acesso a ambos os sites, split attacks e informação de rotação. Aprenda os smokes e mollies específicos do mid para cada mapa.</div>
+        </div>
+        <div class="tip-card plat-tip">
+          <div class="tip-title">📍 Off-Angles</div>
+          <div class="tip-text">Não fique nos mesmos ângulos que todo mundo usa. Se o inimigo está preparado para a caixa padrão do A site, apareça de um ângulo diferente. Off-angles confudem a memória muscular e ganham duelos mesmo com mira inferior.</div>
+        </div>
+        <div class="tip-card plat-tip">
+          <div class="tip-title">🔎 Ler o Replay</div>
+          <div class="tip-text">Platina → Diamante exige que você entenda por que morreu, não apenas que morreu. Use o sistema de replay para ver os rounds perdidos pelo ângulo do inimigo. Você vai se surpreender com quantos erros evitáveis cometia.</div>
+        </div>
+        <div class="tip-card plat-tip">
+          <div class="tip-title">⚡ Timing de Site</div>
+          <div class="tip-text">Saiba exatamente quando o inimigo chega em cada ponto do mapa. Se você está defendendo e ouviu footsteps em A long, mas ainda não foi o timing de chegar — alguém está lá. Não abra ângulo sem necessidade.</div>
+        </div>
+      </div>
+
+      <div class="callout plat-call">
+        <div class="callout-icon">🗺️</div>
+        <div class="callout-body"><strong>Os 3 mapas para dominar primeiro:</strong> Ascent (controle de mid é tudo), Haven (3 bombsites, rotação é fundamental) e Bind (teleporters mudam o timing completamente). Domine esses antes de ir para os mais complexos como Fracture ou Pearl.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5: UTILIDADES -->
+  <div class="module plat-mod">
+    <div class="module-head">
+      <div class="module-num">05</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Platina → Diamante · Utilidades</div>
+        <div class="module-title">Uso de Utilidades — O que Separa Platina de Diamante</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="tip-grid">
+        <div class="tip-card plat-tip">
+          <div class="tip-title">💨 Smokes Defensivos</div>
+          <div class="tip-text">Smoke nos ângulos mais perigosos antes de rotacionar, não depois. Um smoke bem colocado fecha o ângulo que o inimigo usaria para abrir o site enquanto você ainda está atravessando.</div>
+        </div>
+        <div class="tip-card plat-tip">
+          <div class="tip-title">🔥 Molotov/Incendiário</div>
+          <div class="tip-text">Use para "re-take" (limpar pós-plant), para slow push (inimigo não pode avançar enquanto o fogo ativa), e para negar ângulos durante a execução. Jogar Molotov no site antes de entrar remove os defensores do chão.</div>
+        </div>
+        <div class="tip-card plat-tip">
+          <div class="tip-title">⚡ Flash com Parceria</div>
+          <div class="tip-text">Flash funciona melhor quando coordenado: avise o time ("flash" no chat ou comms) antes de jogar. Um Skye ou KAY/O que flasha sem avisar é tão inútil quanto não ter flash — o time inteiro fecha o olho.</div>
+        </div>
+        <div class="tip-card plat-tip">
+          <div class="tip-title">📡 Informação de Util</div>
+          <div class="tip-text">Sova Drone, Skye Trailblazer, Fade Prowler — use para confirmar posição antes de avançar. No Platina, muitos morrem porque entram no site sem saber onde estão os 2-3 defensores que restam.</div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-line"><div class="step-dot filled"></div><div class="step-connector"></div></div>
+          <div class="step-body">
+            <div class="step-title">Aprenda 2–3 lineups por mapa nos seus agentes principais</div>
+            <div class="step-desc">Não tente aprender tudo. Domine 2-3 smokes essenciais + 1 molotov de execute + 1 flash de entrada. Execute isso perfeitamente toda partida ao invés de tentar lineups diferentes todo round.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+          <div class="step-body">
+            <div class="step-title">Guarde util para a execução — não jogue tudo no início</div>
+            <div class="step-desc">É tentador usar tudo nos primeiros picks de round. Resista. O valor da util está no execute para tomar um site. Jogar flash no spawn para matar 1 é muito menos valioso do que guardar para o execute no A.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-line"><div class="step-dot"></div></div>
+          <div class="step-body">
+            <div class="step-title">Sincronize util com os teammates</div>
+            <div class="step-desc">Dois smokes no mesmo ângulo é desperdício. Um smoke + um molotov no mesmo lugar = ainda mais desperdício. Comece o round com um plano de onde cada util será usada.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SEÇÃO DIAMANTE
+═══════════════════════════════════════════════════════ -->
+<div class="rank-divider"></div>
+<section class="section" id="diamante">
+  <div class="section-header">
+    <div class="section-tag">// Módulo 03</div>
+    <h2 class="section-title" style="color: var(--diamond)">Escalando no Diamante</h2>
+    <p class="section-subtitle">No Diamante, todos têm boa mira. A diferença está em como você lê o jogo, usa informações e toma decisões sob pressão.</p>
+  </div>
+
+  <!-- M6: TRADE FRAGS -->
+  <div class="module diamond-mod">
+    <div class="module-head">
+      <div class="module-num">06</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Diamante → Ascendente · Mecânica Avançada</div>
+        <div class="module-title">Trade Frags, Timings e Duelos 1v1</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="diagram-box">
+        <svg width="620" height="220" viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="620" height="220" fill="#08080d" rx="4"/>
+          <text x="310" y="24" font-size="11" fill="#555" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" letter-spacing="3">SISTEMA DE TRADE — COMPARAÇÃO</text>
+
+          <!-- SEM TRADE -->
+          <rect x="20" y="35" width="270" height="170" rx="3" fill="#120808" stroke="#FF4655" stroke-width="1.5"/>
+          <text x="155" y="57" font-size="10" fill="#FF4655" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">❌ SEM TRADE</text>
+
+          <circle cx="70" cy="110" r="16" fill="#FF4655" opacity="0.6"/>
+          <text x="70" y="114" font-size="8.5" fill="#fff" text-anchor="middle">TM1</text>
+          <text x="70" y="133" font-size="8.5" fill="#FF4655" text-anchor="middle">✕ morreu</text>
+
+          <rect x="200" y="88" width="14" height="40" rx="2" fill="#666" opacity="0.6"/>
+          <circle cx="207" cy="80" r="14" fill="#666" opacity="0.8"/>
+          <text x="207" y="84" font-size="8" fill="#fff" text-anchor="middle">ENM</text>
+          <text x="207" y="142" font-size="8.5" fill="#3DBF7A" text-anchor="middle">ainda vivo</text>
+
+          <circle cx="70" cy="170" r="16" fill="#78C2D0" opacity="0.5"/>
+          <text x="70" y="174" font-size="8.5" fill="#fff" text-anchor="middle">TM2</text>
+          <line x1="86" y1="164" x2="150" y2="185" stroke="#78C2D0" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.5"/>
+          <text x="155" y="195" font-size="8" fill="#555" text-anchor="middle" font-family="sans-serif">olhando outro lado</text>
+
+          <text x="155" y="215" font-size="9" fill="#FF4655" text-anchor="middle" font-family="sans-serif">-1 TM, inimigo vivo, 4v5</text>
+
+          <!-- COM TRADE -->
+          <rect x="330" y="35" width="270" height="170" rx="3" fill="#081208" stroke="#3DBF7A" stroke-width="1.5"/>
+          <text x="465" y="57" font-size="10" fill="#3DBF7A" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">✓ COM TRADE</text>
+
+          <rect x="530" y="88" width="14" height="40" rx="2" fill="#666" opacity="0.6"/>
+          <circle cx="537" cy="80" r="14" fill="#666" opacity="0.8"/>
+          <text x="537" y="84" font-size="8" fill="#fff" text-anchor="middle">ENM</text>
+
+          <circle cx="390" cy="110" r="16" fill="#3DBF7A" opacity="0.8"/>
+          <text x="390" y="114" font-size="8.5" fill="#000" text-anchor="middle" font-weight="700">TM1</text>
+          <text x="390" y="133" font-size="7.5" fill="#888" text-anchor="middle">1st entry</text>
+          <line x1="406" y1="107" x2="521" y2="86" stroke="#3DBF7A" stroke-width="2" opacity="0.6"/>
+
+          <circle cx="390" cy="170" r="16" fill="#5B9BD5" opacity="0.9"/>
+          <text x="390" y="174" font-size="8.5" fill="#fff" text-anchor="middle">TM2</text>
+          <line x1="406" y1="167" x2="523" y2="95" stroke="#5B9BD5" stroke-width="2.5" opacity="0.9"/>
+
+          <line x1="529" y1="68" x2="545" y2="84" stroke="#FF4655" stroke-width="2.5"/>
+          <line x1="545" y1="68" x2="529" y2="84" stroke="#FF4655" stroke-width="2.5"/>
+          <text x="537" y="142" font-size="8.5" fill="#FF4655" text-anchor="middle">eliminado</text>
+
+          <text x="465" y="215" font-size="9" fill="#3DBF7A" text-anchor="middle" font-family="sans-serif">troca 1:1, site aberto, 4v4</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="steps" style="margin-top: 0;">
+            <div class="step">
+              <div class="step-line"><div class="step-dot filled"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">Posicione-se para o trade ANTES do entry ir</div>
+                <div class="step-desc">O segundo jogador deve estar no ângulo pronto antes que o entry se exponha. Não há "tentar reagir" — o trade tem que ser pré-posicionado.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">Janela de trade: menos de 0.8 segundos</div>
+                <div class="step-desc">Depois de 0.8s, o defensor já se cobriu. Se o trade não vem rápido, a troca não acontece e você ficou em desvantagem numérica de graça.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-line"><div class="step-dot"></div></div>
+              <div class="step-body">
+                <div class="step-title">Terceiro entra limpa e planta</div>
+                <div class="step-desc">Com a troca feita e o site se abrindo, o terceiro jogador tem um job claro: limpar quaisquer ângulos residuais e plantar a spike em segurança.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="tip-grid" style="grid-template-columns: 1fr; gap: 12px; margin: 0;">
+            <div class="tip-card diamond-tip">
+              <div class="tip-title">🎯 Peek Advantage</div>
+              <div class="tip-text">Ao fazer peek, você se move enquanto o defensor está parado. Se você counter-strafa corretamente, atira parado enquanto eles precisam reagir ao seu movimento. Isso se chama "peek advantage".</div>
+            </div>
+            <div class="tip-card diamond-tip">
+              <div class="tip-title">👁️ Wide vs Tight Peek</div>
+              <div class="tip-text">Wide peek expõe mais o corpo mas dá mais distância do ângulo (mais difícil para o defensor reagir). Tight peek mantém proteção mas dá menos ângulo de visão. Escolha de acordo com a situação.</div>
+            </div>
+            <div class="tip-card diamond-tip">
+              <div class="tip-title">🔄 Jiggle Peek para Info</div>
+              <div class="tip-text">Um jiggle rápido (exposição mínima) revela se tem alguém no ângulo sem se comprometer a um duel completo. Use para confirmar ângulos antes de executar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M7: GESTÃO DE ROUND -->
+  <div class="module diamond-mod">
+    <div class="module-head">
+      <div class="module-num">07</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Diamante → Ascendente · Tomada de Decisão</div>
+        <div class="module-title">Gestão de Round — Quando Atacar, Quando Recuar</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Situação</th>
+              <th>Ação Recomendada</th>
+              <th>Motivo</th>
+              <th>Erro Comum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>5v3 com spike plantada</strong></td>
+              <td><span class="badge badge-green">Jogar para o pós-plant</span></td>
+              <td>Posição de vantagem — deixe eles virem até você</td>
+              <td>Avançar desnecessariamente e perder o duelo</td>
+            </tr>
+            <tr>
+              <td><strong>2v2 sem spike, 20s restantes</strong></td>
+              <td><span class="badge badge-gold">Plantar rápido ou forçar round</span></td>
+              <td>Sem spike = precisa de eliminações para ganhar</td>
+              <td>Ficar passivo esperando o inimigo</td>
+            </tr>
+            <tr>
+              <td><strong>1v1 com spike, sem timer urgente</strong></td>
+              <td><span class="badge badge-blue">Buscar info antes de plantar</span></td>
+              <td>Plantar revela posição e inimigo pode ouvir</td>
+              <td>Plantar imediatamente sem saber onde está o inimigo</td>
+            </tr>
+            <tr>
+              <td><strong>4v5 early round</strong></td>
+              <td><span class="badge badge-red">Jogar conservador / salvar</span></td>
+              <td>Desvantagem numérica — não vale arriscar rifles</td>
+              <td>Forçar um duel 1v1 que pode virar 3v5</td>
+            </tr>
+            <tr>
+              <td><strong>3v3 spike na caixa</strong></td>
+              <td><span class="badge badge-green">Defender posições, não avançar</span></td>
+              <td>Deixa inimigo se expor para resgatar a spike</td>
+              <td>Ir ao encontro do inimigo e perder a posição</td>
+            </tr>
+            <tr>
+              <td><strong>Round perdido, armas boas</strong></td>
+              <td><span class="badge badge-blue">Salvar rifle + armor</span></td>
+              <td>Manter economia para próxima rodada</td>
+              <td>Correr para o site e morrer no fim do round</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout diamond-call">
+        <div class="callout-icon">⚡</div>
+        <div class="callout-body"><strong>Regra dos 10 segundos:</strong> Qualquer decisão de round deve ser tomada em no máximo 10 segundos após a situação se revelar. Time parado sem decisão é quase sempre o time que perde. Mesmo uma decisão ruim executada com confiança supera a paralisia.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SEÇÃO ASCENDENTE
+═══════════════════════════════════════════════════════ -->
+<div class="rank-divider"></div>
+<section class="section" id="ascendente">
+  <div class="section-header">
+    <div class="section-tag">// Módulo 04</div>
+    <h2 class="section-title" style="color: var(--ascendant)">Ascendente — Jogo de Alto Nível</h2>
+    <p class="section-subtitle">No Ascendente, leitura de padrões, fakes e mind games começam a dominar. Você precisa pensar 2 rounds à frente.</p>
+  </div>
+
+  <!-- M8: LEITURA DE PADRÕES -->
+  <div class="module ascendant-mod">
+    <div class="module-head">
+      <div class="module-num">08</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Ascendente → Imortal · Leitura de Jogo</div>
+        <div class="module-title">Leitura de Padrões &amp; Mind Games</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="diagram-box">
+        <svg width="620" height="240" viewBox="0 0 620 240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="620" height="240" fill="#08080d" rx="4"/>
+          <text x="310" y="24" font-size="11" fill="#555" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" letter-spacing="3">FAKE + ROTAÇÃO — CRIANDO CONFUSÃO TÁTICA</text>
+
+          <!-- MAP -->
+          <rect x="30" y="38" width="560" height="190" rx="3" fill="#0e0e1a" stroke="#1e1e2e" stroke-width="1.5"/>
+
+          <!-- Sites -->
+          <rect x="40" y="50" width="160" height="100" rx="2" fill="#111118" stroke="#78C2D0" stroke-width="1.5"/>
+          <text x="120" y="70" font-size="11" fill="#78C2D0" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">SITE B</text>
+
+          <rect x="420" y="50" width="160" height="100" rx="2" fill="#111118" stroke="#3DBF7A" stroke-width="1.5"/>
+          <text x="500" y="70" font-size="11" fill="#3DBF7A" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">SITE A</text>
+
+          <rect x="210" y="50" width="200" height="100" rx="2" fill="#0d0d16" stroke="#252532"/>
+          <text x="310" y="103" font-size="9" fill="#333" text-anchor="middle" font-family="sans-serif">MEIO</text>
+
+          <!-- Spawn def -->
+          <rect x="40" y="165" width="540" height="50" rx="2" fill="#0d0d16" stroke="#252532"/>
+          <text x="310" y="194" font-size="9" fill="#333" text-anchor="middle" font-family="sans-serif">SPAWN DEFENSORES</text>
+
+          <!-- 2 fake B -->
+          <circle cx="85" cy="90" r="11" fill="#F0A500" opacity="0.5"/>
+          <text x="85" y="94" font-size="7.5" fill="#000" text-anchor="middle" font-weight="700">F1</text>
+          <circle cx="115" cy="110" r="11" fill="#F0A500" opacity="0.5"/>
+          <text x="115" y="114" font-size="7.5" fill="#000" text-anchor="middle" font-weight="700">F2</text>
+          <text x="120" y="146" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">ruído / fake</text>
+
+          <!-- 3 executando A -->
+          <circle cx="455" cy="85" r="11" fill="#F0A500" opacity="0.9"/>
+          <text x="455" y="89" font-size="7.5" fill="#000" text-anchor="middle" font-weight="700">A1</text>
+          <circle cx="480" cy="90" r="11" fill="#F0A500" opacity="0.9"/>
+          <text x="480" y="94" font-size="7.5" fill="#000" text-anchor="middle" font-weight="700">A2</text>
+          <circle cx="505" cy="82" r="11" fill="#F0A500" opacity="0.9"/>
+          <text x="505" y="86" font-size="7.5" fill="#000" text-anchor="middle" font-weight="700">A3</text>
+          <text x="480" y="146" font-size="8" fill="#3DBF7A" text-anchor="middle" font-family="sans-serif">execute A com util</text>
+
+          <!-- Def errado rotacionando -->
+          <circle cx="260" cy="185" r="11" fill="#FF4655" opacity="0.9"/>
+          <text x="260" y="189" font-size="7.5" fill="#fff" text-anchor="middle">D1</text>
+          <path d="M 271 181 Q 300 150 340 120 Q 290 120 260 110" stroke="#FF4655" stroke-width="1.5" fill="none" stroke-dasharray="4,3" opacity="0.7"/>
+          <text x="320" y="135" font-size="8" fill="#FF4655" font-family="sans-serif">rotação errada B→A</text>
+
+          <!-- Def certo segura -->
+          <circle cx="500" cy="185" r="11" fill="#3DBF7A" opacity="0.8"/>
+          <text x="500" y="189" font-size="7.5" fill="#000" text-anchor="middle" font-weight="700">D2</text>
+          <text x="500" y="225" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">segura A sozinho = 1v3</text>
+          <text x="500" y="237" font-size="7.5" fill="#555" text-anchor="middle" font-family="sans-serif">(resultado: execute ganha)</text>
+        </svg>
+      </div>
+
+      <div class="tip-grid">
+        <div class="tip-card asc-tip">
+          <div class="tip-title">🎭 Fakes Eficientes</div>
+          <div class="tip-text">Um fake bom usa utilidade real: jogue uma flash, drone ou molotov em B para forçar o defensor de B a pedir ajuda ou usar util. Depois execute A onde há menos resposta. Fake sem util raramente funciona no Ascendente.</div>
+        </div>
+        <div class="tip-card asc-tip">
+          <div class="tip-title">🔊 Análise de Áudio</div>
+          <div class="tip-text">No Ascendente+, os sons são um recurso tático. Passos pesados = armor completa. Passos suaves = sem armor. Reloads ao longe = alguém está isolado. Ouça e reaja, não apenas jogue no automático.</div>
+        </div>
+        <div class="tip-card asc-tip">
+          <div class="tip-title">📊 Padrões do Adversário</div>
+          <div class="tip-text">Após 5 rounds, a maioria dos times repete padrões. Se eles foram A três vezes seguidas, estão preparando algo em B ou meio. Lembre os padrões e adapte sua posição antecipadamente.</div>
+        </div>
+        <div class="tip-card asc-tip">
+          <div class="tip-title">⏱️ Timings de Round</div>
+          <div class="tip-text">Round time tem fases críticas: entrada early (~50s), take mid (~40s), execute final (~20s). Saber em qual fase o round está muda completamente as decisões — early peek é válido, late peek é suicídio.</div>
+        </div>
+      </div>
+
+      <div class="highlight-box asc-box">
+        <h4>A mentalidade do Ascendente</h4>
+        <p>No Ascendente, perder um round não é o problema — é sobre por que você perdeu. Comece cada round morrendo com uma pergunta: "Esta morte foi evitável com informação diferente?" Se a resposta for sim, a solução não é melhorar a mira — é melhorar como você coleta e usa informação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SEÇÃO IMORTAL
+═══════════════════════════════════════════════════════ -->
+<div class="rank-divider"></div>
+<section class="section" id="imortal">
+  <div class="section-header">
+    <div class="section-tag">// Módulo 05</div>
+    <h2 class="section-title" style="color: var(--immortal)">Imortal — O Patamar Final</h2>
+    <p class="section-subtitle">O Imortal é a elite do servidor. Aqui todo mundo joga bem — o diferencial está na liderança, consistência e adaptação em tempo real.</p>
+  </div>
+
+  <!-- M9: LIDERANÇA -->
+  <div class="module immortal-mod">
+    <div class="module-head">
+      <div class="module-num">09</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Imortal → Valorant · Liderança Tática</div>
+        <div class="module-title">IGL — Ser o Líder que o Time Precisa</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="two-col">
+        <div>
+          <div class="tip-grid" style="grid-template-columns: 1fr; gap: 12px; margin: 0;">
+            <div class="tip-card immortal-tip">
+              <div class="tip-title">🎤 In-Game Leader (IGL)</div>
+              <div class="tip-text">IGL não é o que mais mata — é quem vê o mapa inteiro. Peça informação ao time, anuncie o plano no início do round ("vamos A, smokes A long e A main") e adapte baseado nos callouts.</div>
+            </div>
+            <div class="tip-card immortal-tip">
+              <div class="tip-title">🔄 Mid-Round Calls</div>
+              <div class="tip-text">As melhores calls são feitas 15-20 segundos de jogo. Após info inicial (onde está o inimigo), o IGL ajusta: "Rotando B" / "Segura, eles estão em eco" / "Divide, 2 short 3 long". Quem muda de plano mais rápido ganha.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="highlight-box immortal-box">
+            <h4>O que não fazer como IGL</h4>
+            <p>Não ordene sem dar contexto. "Vai B" sem explicar por que desorienta o time. Seja sucinto mas informativo: "Vai B, eles estão em eco, 2 deles estão no mid". Não tilte quando o plano falha — adapte para o próximo round.</p>
+          </div>
+          <div class="callout immortal-call" style="margin-top: 16px;">
+            <div class="callout-icon">🏆</div>
+            <div class="callout-body"><strong>Regra de Ouro do IGL:</strong> Se você ganhou o round com uma call ruim, ainda foi uma call ruim. Se perdeu com uma call correta, ainda foi uma call correta. Avalie pelo processo, não pelo resultado.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Situação no Round</th>
+              <th>Call do IGL</th>
+              <th>Objetivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Ouviram sounds de B (3+ passos)</td><td>"Todos para B, vamos de A" ou "3 def B, vamos forçar B"</td><td>Reagir à info antes do adversário montar a defesa</td></tr>
+            <tr><td>2 eliminações early no A short</td><td>"Execute A, todos push A agora"</td><td>Capitalizar enquanto A está fraco</td></tr>
+            <tr><td>Perderam 2 teammates no inicio</td><td>"Recuem, eco ou salve armas"</td><td>Não jogar fora rifles em round perdido</td></tr>
+            <tr><td>Spike plantada, 3 vivos</td><td>"Pós-plant, cobrir 3 ângulos, não saiam da posição"</td><td>Forçar o inimigo a se expor para retake</td></tr>
+            <tr><td>Fim do half, placar apertado</td><td>"Este round é diferente — vamos [nova estratégia]"</td><td>Quebrar o padrão antes que eles se adaptem</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- M10: CONSISTÊNCIA -->
+  <div class="module immortal-mod">
+    <div class="module-head">
+      <div class="module-num">10</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Imortal → Valorant · Performance</div>
+        <div class="module-title">Consistência — Por que Você Está Preso no Imortal</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="tip-grid">
+        <div class="tip-card immortal-tip">
+          <div class="tip-title">📈 Variance vs Consistência</div>
+          <div class="tip-text">Jogadores Imortal 1-2 têm dias bons e ruins com grande variação. Jogadores Imortal 3+ e Valorant têm floors altos — mesmo nos dias ruins, mantêm um nível mínimo. Treinar o pior dia é mais importante que maximizar o melhor.</div>
+        </div>
+        <div class="tip-card immortal-tip">
+          <div class="tip-title">🎯 Especialização de Role</div>
+          <div class="tip-text">No Imortal, você deve ter um role primário dominado: Entry Fragger, Sentinel, Controller ou Initiator. Ser razoável em todos é bom até o Diamante. No Imortal+, dominar 1-2 agentes completamente supera ser "flex" no nível de elite.</div>
+        </div>
+        <div class="tip-card immortal-tip">
+          <div class="tip-title">📊 Métricas de Desenvolvimento</div>
+          <div class="tip-text">Acompanhe: First Blood % (você inicia duelos vencedores?), Trade % (seu time troca suas mortes?), e First Death % (você morre primeiro?). Um Imortal deve ter FB% alto e FD% baixo. Use sites como tracker.gg para isso.</div>
+        </div>
+        <div class="tip-card immortal-tip">
+          <div class="tip-title">🧪 VOD Review Técnico</div>
+          <div class="tip-text">No Imortal, VOD review vai além de "errei o shot". Analise: minha posição era ótima? Tive a informação necessária? Meu timing foi correto? Gastei util antes ou depois do momento ideal? 1 round analisado a fundo vale mais que 5 rankeds.</div>
+        </div>
+      </div>
+
+      <!-- Barra de desenvolvimento -->
+      <div style="margin: 24px 0;">
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 16px;">// O que desenvolver em cada rank</div>
+
+        <div class="progress-item">
+          <div class="progress-label"><span>Mira &amp; Mecânica</span><span style="color: var(--gold)">Ouro-Platina</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 95%; background: var(--gold);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Economia</span><span style="color: var(--gold)">Ouro-Platina</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 90%; background: var(--gold);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Posicionamento de Mapa</span><span style="color: var(--plat)">Platina-Diamante</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 80%; background: var(--plat);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Uso de Utilidades</span><span style="color: var(--plat)">Platina-Diamante</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 75%; background: var(--plat);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Trade Frags &amp; Timings</span><span style="color: var(--diamond)">Diamante</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 60%; background: var(--diamond);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Leitura de Padrões &amp; Fakes</span><span style="color: var(--ascendant)">Ascendente</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 45%; background: var(--ascendant);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>IGL &amp; Liderança</span><span style="color: var(--immortal)">Imortal</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 30%; background: var(--immortal);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Consistência de Elite</span><span style="color: var(--red)">Valorant</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 15%; background: var(--red);"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SEÇÃO VALORANT RANK
+═══════════════════════════════════════════════════════ -->
+<div class="rank-divider"></div>
+<section class="section" id="valorant-rank">
+  <div class="section-header">
+    <div class="section-tag">// Módulo 06 — Final</div>
+    <h2 class="section-title" style="color: var(--red)">Rank Valorant</h2>
+    <p class="section-subtitle">Chegar ao Valorant não é sobre jogadas impossíveis. É sobre eliminar os erros completamente e manter um padrão impossível de reproduzir pelos outros ranks.</p>
+  </div>
+
+  <div class="module valo-mod">
+    <div class="module-head">
+      <div class="module-num">11</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Imortal → Valorant · Elite</div>
+        <div class="module-title">Mentalidade de Elite &amp; O Ciclo de Melhoria Contínua</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="diagram-box">
+        <svg width="480" height="240" viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="240" fill="#08080d" rx="4"/>
+          <text x="240" y="24" font-size="11" fill="#555" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" letter-spacing="3">CICLO DE MELHORIA CONTÍNUA</text>
+
+          <circle cx="240" cy="130" r="72" fill="none" stroke="#252532" stroke-width="1.5"/>
+
+          <!-- 4 nodes -->
+          <circle cx="240" cy="58" r="26" fill="#1a080a" stroke="#FF4655" stroke-width="2"/>
+          <text x="240" y="55" font-size="10" fill="#FF4655" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">JOGA</text>
+          <text x="240" y="68" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">ranked</text>
+
+          <circle cx="312" cy="130" r="26" fill="#081a0a" stroke="#3DBF7A" stroke-width="2"/>
+          <text x="312" y="127" font-size="10" fill="#3DBF7A" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">ANALISA</text>
+          <text x="312" y="140" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">VODs</text>
+
+          <circle cx="240" cy="202" r="26" fill="#080a1a" stroke="#5B9BD5" stroke-width="2"/>
+          <text x="240" y="199" font-size="10" fill="#5B9BD5" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">TREINA</text>
+          <text x="240" y="212" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">Range/DM</text>
+
+          <circle cx="168" cy="130" r="26" fill="#1a1400" stroke="#F0A500" stroke-width="2"/>
+          <text x="168" y="127" font-size="10" fill="#F0A500" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">AJUSTA</text>
+          <text x="168" y="140" font-size="8" fill="#888" text-anchor="middle" font-family="sans-serif">erros</text>
+
+          <!-- Arrows between nodes -->
+          <path d="M 263 67 Q 312 80 312 104" stroke="#FF4655" stroke-width="1.5" fill="none"/>
+          <path d="M 312 156 Q 312 202 263 202" stroke="#3DBF7A" stroke-width="1.5" fill="none"/>
+          <path d="M 217 202 Q 168 202 168 156" stroke="#5B9BD5" stroke-width="1.5" fill="none"/>
+          <path d="M 168 104 Q 168 67 217 67" stroke="#F0A500" stroke-width="1.5" fill="none"/>
+
+          <!-- Center -->
+          <text x="240" y="127" font-size="13" fill="#FF4655" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="900">VALORANT</text>
+          <text x="240" y="141" font-size="8.5" fill="#555" text-anchor="middle" font-family="sans-serif">rank</text>
+        </svg>
+      </div>
+
+      <div class="tip-grid">
+        <div class="tip-card valo-tip">
+          <div class="tip-title">📹 VOD Review Obrigatório</div>
+          <div class="tip-text">Jogadores Valorant assistem pelo menos 2 rounds de VOD por sessão. Não procure só os erros — procure os rounds ganhos por sorte onde você poderia ter morrido. Eliminar "lucky survivals" eleva o floor.</div>
+        </div>
+        <div class="tip-card valo-tip">
+          <div class="tip-title">🎯 2 Agentes Máximo</div>
+          <div class="tip-text">No nível Valorant, generalistas não existem. Você precisa dominar 1-2 agentes completamente: todos os lineups em todos os mapas, todos os off-angles, todos os timings de ability. Especialização total.</div>
+        </div>
+        <div class="tip-card valo-tip">
+          <div class="tip-title">🧘 Gestão de Tilt Avançada</div>
+          <div class="tip-text">O tilt mata mais RR que qualquer deficiência de mecânica. Protocolo anti-tilt: após 2 derrotas seguidas, pausa obrigatória de 20 min. Após 3, pare de ranked por hoje. Não negocie consigo mesmo.</div>
+        </div>
+        <div class="tip-card valo-tip">
+          <div class="tip-title">💤 Rotina Física</div>
+          <div class="tip-text">Sono e hidratação têm impacto mensurável no tempo de reação e tomada de decisão. 7-8h de sono > 2h extras de jogo. Jogadores profissionais tratam isso como parte do treinamento, não optional.</div>
+        </div>
+      </div>
+
+      <!-- CHECKLIST FINAL -->
+      <div style="margin-top: 32px;">
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: #fff; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+          ✦ Checklist Diário do Jogador que Quer Subir de Rank
+        </div>
+        <ul class="checklist">
+          <li><span class="check-icon">✓</span> 10–15 min no Range antes do primeiro ranked (mira aquecida — não pule isso)</li>
+          <li><span class="check-icon">✓</span> Crosshair placement na altura da cabeça durante TODO o movimento</li>
+          <li><span class="check-icon">✓</span> Checar sensibilidade e configuração de crosshair (não mude toda semana)</li>
+          <li><span class="check-icon">✓</span> Comunicar informação útil e curta (não fique mudo, não grite tudo)</li>
+          <li><span class="check-icon">✓</span> Fazer trade quando um companheiro cair (posicione-se para o trade)</li>
+          <li><span class="check-icon">✓</span> Respeitar a economia do time (nunca force buy sozinho em eco)</li>
+          <li><span class="check-icon">✓</span> Salvar armas quando o round está claramente perdido</li>
+          <li><span class="check-icon">✓</span> Aprender 1 lineup novo por semana no seu mapa principal</li>
+          <li><span class="check-icon">✓</span> Não tiltar em voz após mortes (fere o time mais do que a morte)</li>
+          <li><span class="check-icon">✓</span> Após 2 derrotas: pausa obrigatória de 20 min (sem negociação)</li>
+          <li><span class="check-icon">✓</span> Assistir pelo menos 1 VOD por semana da sua própria gameplay</li>
+          <li><span class="check-icon">✓</span> Dormir 7-8h — consistência física > horas extras de jogo</li>
+          <li><span class="check-icon">✓</span> Beber água durante a sessão (sério, isso melhora foco)</li>
+          <li><span class="check-icon">✓</span> Refletir após cada sessão: "o que aprendi hoje?" — não "fui lucky/unlucky"</li>
+        </ul>
+      </div>
+
+      <div class="callout" style="margin-top: 28px; background: rgba(255,70,85,0.08); border-color: rgba(255,70,85,0.25);">
+        <div class="callout-icon">🏆</div>
+        <div class="callout-body" style="font-size: 15px; line-height: 1.75;"><strong>A verdade sobre o rank Valorant:</strong> Jogadores que chegam ao topo não são necessariamente os que têm a melhor mira — são os que tomam <strong>as melhores decisões consistentemente</strong>, comunicam com eficiência, gerenciam o próprio estado mental e continuam aprendendo mesmo depois de errar. Mecânica boa te leva ao Imortal. Mentalidade excepcional te leva ao Valorant.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SEÇÃO AGENTES
+═══════════════════════════════════════════════════════ -->
+<div class="rank-divider"></div>
+<section class="section" id="agentes">
+  <div class="section-header">
+    <div class="section-tag">// Bônus 01</div>
+    <h2 class="section-title">Escolha de Agentes por Rank</h2>
+    <p class="section-subtitle">Cada rank tem agentes mais adequados para subir. Conheça quais escolher e por quê.</p>
+  </div>
+
+  <div class="module">
+    <div class="module-head">
+      <div class="module-num">B1</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Todos os Ranks · Agentes</div>
+        <div class="module-title">Agentes Recomendados para Subir de Rank</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gold); margin-bottom: 12px;">// Ouro – Platina (agentes de impacto individual)</div>
+      <div class="agent-grid">
+        <div class="agent-card">
+          <div class="agent-role">Duelist</div>
+          <div class="agent-name">Reyna</div>
+          <div class="agent-tip">Altíssimo impacto individual se você ganha duelos. Heal e invulnerabilidade saem das kills — perfeito para jogadores com boa mira mas que querem independência do time.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-role">Duelist</div>
+          <div class="agent-name">Jett</div>
+          <div class="agent-tip">Mobilidade única. Dash + updraft criam ângulos impossíveis. Alta curva de aprendizado, mas dominada é devastadora para pressionar sites sozinha.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-role">Controller</div>
+          <div class="agent-name">Omen</div>
+          <div class="agent-tip">Smokes fáceis de usar, teleport confunde inimigos. Boa escolha para aprender Controller pois não exige lineups complicados para ser efetivo.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-role">Sentinel</div>
+          <div class="agent-name">Sage</div>
+          <div class="agent-tip">Cura e ressurreição são recursos únicos. Uma boa Sage pode virar rounds inteiros. Fácil de aprender, difícil de dominar completamente.</div>
+        </div>
+      </div>
+
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: var(--plat); margin: 20px 0 12px;">// Platina – Diamante (agentes táticos)</div>
+      <div class="agent-grid">
+        <div class="agent-card">
+          <div class="agent-role">Initiator</div>
+          <div class="agent-name">Sova</div>
+          <div class="agent-tip">Recon Bolt e Drone dão informação irreparável. Sova domina no Diamante porque os jogadores sabem usar informação. Curva alta de lineups, mas paga muito bem.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-role">Controller</div>
+          <div class="agent-name">Viper</div>
+          <div class="agent-tip">Venomous controla linhas inteiras. No Platina+ os lineups de Viper são cada vez mais essenciais para executes em mapas como Icebox e Breeze.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-role">Initiator</div>
+          <div class="agent-name">Fade</div>
+          <div class="agent-tip">Info + debuffs. Prowler limpa ângulos, Haunt revela posições, Seize nega mobilidade. Excelente para times que querem execute organizado.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-role">Sentinel</div>
+          <div class="agent-name">Cypher</div>
+          <div class="agent-tip">Câmeras e armadilhas dão info constante. Um bom Cypher no Diamante sabe exatamente onde colocar cada util para controlar flancos e retakes.</div>
+        </div>
+      </div>
+
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: var(--immortal); margin: 20px 0 12px;">// Ascendente – Valorant (agentes de alto impacto tático)</div>
+      <div class="agent-grid">
+        <div class="agent-card">
+          <div class="agent-role">Controller</div>
+          <div class="agent-name">Astra</div>
+          <div class="agent-tip">A Controller mais complexa. Stars podem ser smokes, pulls, e concusses. No nível Imortal+, uma Astra que domina os lineups controla o mapa inteiro sozinha.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-role">Initiator</div>
+          <div class="agent-name">KAY/O</div>
+          <div class="agent-tip">Supressão de abilities muda completamente a meta em rounds críticos. ZERO/POINT desativa agentes inteiros, criando janelas táticas únicas.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-role">Duelist</div>
+          <div class="agent-name">Neon</div>
+          <div class="agent-tip">Velocidade e slide criam timings impossíveis de counter. Em mãos experientes, Neon executa sites antes que o time adversário consiga se reposicionar.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-role">Sentinel</div>
+          <div class="agent-name">Chamber</div>
+          <div class="agent-tip">Teleport + Headhunter criam um sentinel extremamente agressivo. Exige boa mira, mas a mobilidade permite holdouts que outros sentinels não conseguem.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SEÇÃO MAPAS
+═══════════════════════════════════════════════════════ -->
+<div class="rank-divider"></div>
+<section class="section" id="mapas">
+  <div class="section-header">
+    <div class="section-tag">// Bônus 02</div>
+    <h2 class="section-title">Guia de Mapas</h2>
+    <p class="section-subtitle">Cada mapa tem uma filosofia de jogo diferente. Conheça o que dominar em cada um para subir mais rápido.</p>
+  </div>
+
+  <div class="module">
+    <div class="module-head">
+      <div class="module-num">B2</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Todos os Ranks · Mapas</div>
+        <div class="module-title">Mapas Ativos — Prioridades e Estratégias</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="map-grid">
+        <div class="map-card">
+          <div class="map-name">Ascent</div>
+          <div class="map-diff easy">Iniciante-friendly</div>
+          <div class="map-tip"><strong style="color:#fff">Foco:</strong> Controle do mid é 70% da vitória. Quem domina mid tem acesso a ambos os sites rapidamente. Aprenda os smokes do mid link e market como primeira prioridade. A site: Caixa e Main. B site: Garden e Lane.</div>
+        </div>
+        <div class="map-card">
+          <div class="map-name">Bind</div>
+          <div class="map-diff mid">Intermediário</div>
+          <div class="map-tip"><strong style="color:#fff">Foco:</strong> Teleporters mudam tudo. Atacantes podem fazer flank em B enquanto executam A. Defensores não podem usar o teleport sem fazer barulho. Use util antes de teleportar — o som avisa o inimigo.</div>
+        </div>
+        <div class="map-card">
+          <div class="map-name">Haven</div>
+          <div class="map-diff mid">Intermediário</div>
+          <div class="map-tip"><strong style="color:#fff">Foco:</strong> 3 bombsites = defendendo com 5 jogadores em 3 places. Rotação rápida é tudo. Aprenda os timings de rotação entre sites. Atacantes vencem por fake eficiente — B-fake + execute C é clássico.</div>
+        </div>
+        <div class="map-card">
+          <div class="map-name">Split</div>
+          <div class="map-diff mid">Intermediário</div>
+          <div class="map-tip"><strong style="color:#fff">Foco:</strong> Mapa vertical com ropes. Mid e sewer criam split attacks. É o mapa mais favorável para defensores — atacantes precisam de smoke e util pesada para executar. Sage/Viper são excelentes aqui.</div>
+        </div>
+        <div class="map-card">
+          <div class="map-name">Sunset</div>
+          <div class="map-diff easy">Iniciante-friendly</div>
+          <div class="map-tip"><strong style="color:#fff">Foco:</strong> Layout linear e claro. Mid controla o acesso a ambos os sites mas é mais fácil de defender que Ascent. Bom mapa para aprender fundamentos de controle de território.</div>
+        </div>
+        <div class="map-card">
+          <div class="map-name">Abyss</div>
+          <div class="map-diff hard">Avançado</div>
+          <div class="map-tip"><strong style="color:#fff">Foco:</strong> Mapa sem paredes externas — caídas eliminam. Posicionamento na beira dos mapas é arriscado. Mid control abre ambos os sites. Rotações lentas devido ao layout.</div>
+        </div>
+        <div class="map-card">
+          <div class="map-name">Lotus</div>
+          <div class="map-diff hard">Avançado</div>
+          <div class="map-tip"><strong style="color:#fff">Foco:</strong> 3 bombsites com rotating doors entre A-B e B-C. As portas criam oportunidades únicas — abrir ou fechar no momento certo. Dominar a mecânica das portas é a diferença entre ganhar e perder Lotus.</div>
+        </div>
+        <div class="map-card">
+          <div class="map-name">Pearl</div>
+          <div class="map-diff hard">Avançado</div>
+          <div class="map-tip"><strong style="color:#fff">Foco:</strong> Mapa com muitos ângulos e corridors estreitos. Mid link é crucial. Site A tem linhas longas (bom para Operator). Site B é fechado e favorece entradas com util. Sova é essencial aqui.</div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <h4>Estratégia de Aprendizado de Mapas</h4>
+        <p>Não tente aprender todos os mapas ao mesmo tempo. Escolha 2-3 e domine completamente antes de expandir. Para cada mapa: aprenda os callouts primeiro, depois os smokes essenciais, depois os lineups de util do seu agente. Esse processo leva 2-3 semanas por mapa se você for consistente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SEÇÃO MENTALIDADE
+═══════════════════════════════════════════════════════ -->
+<div class="rank-divider"></div>
+<section class="section" id="mentalidade">
+  <div class="section-header">
+    <div class="section-tag">// Bônus 03</div>
+    <h2 class="section-title">Mentalidade &amp; Saúde Mental</h2>
+    <p class="section-subtitle">O maior obstáculo para subir de rank não é a mira — é a cabeça. Entenda como gerenciar o que acontece entre as partidas.</p>
+  </div>
+
+  <div class="module">
+    <div class="module-head">
+      <div class="module-num">B3</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Todos os Ranks · Psicologia</div>
+        <div class="module-title">O Inimigo Invisível — Tilt, Ego e Emoção</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="mental-grid">
+        <div class="mental-card">
+          <div class="mental-icon">😤</div>
+          <div class="mental-title">O Ciclo do Tilt</div>
+          <div class="mental-text">Derrota → frustração → jogar mais rápido → mais derrotas → mais frustração. Quebrar esse ciclo é mais valioso que qualquer mecânica. Identifique seus triggers.</div>
+        </div>
+        <div class="mental-card">
+          <div class="mental-icon">🧠</div>
+          <div class="mental-title">Ego é Freio</div>
+          <div class="mental-text">"Não é culpa minha" é a frase mais cara no ranked. Jogadores que melhoram assumem responsabilidade em 100% das mortes — mesmo as injustas.</div>
+        </div>
+        <div class="mental-card">
+          <div class="mental-icon">🔄</div>
+          <div class="mental-title">Processo &gt; Resultado</div>
+          <div class="mental-text">Foque na qualidade das decisões, não no RR. Uma call excelente que resultou em derrota é mais valiosa que uma call aleatória que ganhou.</div>
+        </div>
+        <div class="mental-card">
+          <div class="mental-icon">⏸️</div>
+          <div class="mental-title">A Pausa Obrigatória</div>
+          <div class="mental-text">2 derrotas = 20 min fora. 3 derrotas = fim do dia de ranked. Não negocie. Jogadores em tilt nunca recuperam o ELO perdido enquanto tilted.</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sinal de Tilt</th>
+              <th>O que Está Acontecendo</th>
+              <th>O que Fazer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Culpar teammates em voz alta</td>
+              <td>Transferência de responsabilidade para lidar com frustração</td>
+              <td>Mute o mic por 2 rounds. Respire. Foque só no seu jogo</td>
+            </tr>
+            <tr>
+              <td>Entrar no site antes da util</td>
+              <td>Impaciência — quero "fazer algo" mais que quero ganhar</td>
+              <td>Pause 2 segundos antes de toda ação. "É isso que o plano pede?"</td>
+            </tr>
+            <tr>
+              <td>Peek agressivo sem informação</td>
+              <td>Frustrando com passividade, tomando risco desnecessário</td>
+              <td>Lembre: a melhor performance vem da calma, não da agressão</td>
+            </tr>
+            <tr>
+              <td>Checar o placar constantemente</td>
+              <td>Pensando no resultado, não no processo do round</td>
+              <td>Jogue como se o placar fosse 0-0 todo round</td>
+            </tr>
+            <tr>
+              <td>Mudar o agente toda partida</td>
+              <td>Buscando uma solução externa para um problema interno</td>
+              <td>O agente não está errado. Volte para o seu main</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col" style="margin-top: 24px;">
+        <div class="highlight-box" style="margin: 0;">
+          <h4>Rotina Anti-Tilt (5 minutos)</h4>
+          <p>Após uma derrota frustante: (1) Feche o jogo. (2) Beba água. (3) Respire 4 vezes profundas. (4) Escreva em 1 frase o que você faria diferente. (5) Só então volte — se quiser. Essa rotina quebra o loop emocional e reativa a capacidade analítica.</p>
+        </div>
+        <div class="highlight-box" style="margin: 0;">
+          <h4>Growth Mindset no Ranked</h4>
+          <p>Cada derrota é informação sobre onde você ainda não chegou. Cada vitória é confirmação do que está funcionando. Não há derrotas injustas — há situações onde você ainda não tem as ferramentas para vencer. Isso muda com prática e análise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M EXTRA: TREINO ESTRUTURADO -->
+  <div class="module">
+    <div class="module-head">
+      <div class="module-num">B4</div>
+      <div class="module-meta">
+        <div class="module-rank-tag">Todos os Ranks · Rotina</div>
+        <div class="module-title">Rotina de Treino Estruturado por Semana</div>
+      </div>
+    </div>
+    <div class="module-body">
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dia</th>
+              <th>Foco Principal</th>
+              <th>Atividade</th>
+              <th>Duração</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Segunda</strong></td>
+              <td><span class="badge badge-red">Mecânica</span></td>
+              <td>Range: 15 min flicks + 15 min spray control. Depois: 2-3 DMs (deathmatch)</td>
+              <td>60–90 min</td>
+            </tr>
+            <tr>
+              <td><strong>Terça</strong></td>
+              <td><span class="badge badge-gold">Ranked</span></td>
+              <td>Máximo 5 ranked com aquecimento de 10 min. Parar ao sinal de tilt</td>
+              <td>2–3h</td>
+            </tr>
+            <tr>
+              <td><strong>Quarta</strong></td>
+              <td><span class="badge badge-blue">Análise</span></td>
+              <td>VOD review de 2-3 rounds perdidos da sessão anterior. Anotar 3 erros recorrentes</td>
+              <td>45 min</td>
+            </tr>
+            <tr>
+              <td><strong>Quinta</strong></td>
+              <td><span class="badge badge-green">Utilitários</span></td>
+              <td>Custom game: praticar 5 lineups do agente principal nos mapas da semana</td>
+              <td>30 min + 2-3 rankeds</td>
+            </tr>
+            <tr>
+              <td><strong>Sexta</strong></td>
+              <td><span class="badge badge-gold">Ranked</span></td>
+              <td>Sessão principal da semana. Aplique os aprendizados do VOD. Max 5 partidas</td>
+              <td>2–3h</td>
+            </tr>
+            <tr>
+              <td><strong>Sábado</strong></td>
+              <td><span class="badge badge-purple">Mapa</span></td>
+              <td>Explorar 1 mapa em custom: aprender 1 callout novo e 1 ângulo off-angle novo</td>
+              <td>30 min + rankeds</td>
+            </tr>
+            <tr>
+              <td><strong>Domingo</strong></td>
+              <td><span class="badge badge-blue">Descanso/Review</span></td>
+              <td>Assistir 1 criador de conteúdo pro-player do seu agente principal. Relaxe</td>
+              <td>Opcional</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-icon">🎮</div>
+        <div class="callout-body"><strong>Quantidade vs Qualidade:</strong> 3 rankeds com foco total valem mais que 8 no automático. Se você está jogando enquanto assiste YouTube em outra tela, está treinando hábitos ruins. <strong>Full focus ou não rankeds.</strong> Essa é a regra mais difícil de seguir e a que mais faz diferença.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px;">
+    DO OURO AO <span class="valo-text">VALORANT</span>
+  </div>
+  <div>Boa sorte nos ranked, chefe. O rank que você merece é o rank que você se tornar.</div>
+  <div class="version">// v2.0 — Guia Completo em PT-BR</div>
+</footer>
+
+<script>
+function calcEdpi() {
+  var dpi = parseFloat(document.getElementById('dpi').value) || 800;
+  var sens = parseFloat(document.getElementById('sens').value) || 0.35;
+  var edpi = Math.round(dpi * sens);
+  document.getElementById('edpi-out').value = edpi;
+  var el = document.getElementById('edpi-rating');
+  var msg, color;
+  if (edpi < 150) { msg = 'Muito baixa. Pode ser difícil de flictar. Tente aumentar a sens levemente.'; color = '#5B9BD5'; }
+  else if (edpi <= 400) { msg = 'Excelente! Dentro da faixa recomendada (200–400).'; color = '#3DBF7A'; }
+  else if (edpi <= 600) { msg = 'Aceitável, mas um pouco alta. Considere reduzir para mais controle.'; color = '#F0A500'; }
+  else { msg = 'Alta demais para a maioria dos jogadores. Controle de spray será difícil.'; color = '#FF4655'; }
+  el.innerHTML = 'eDPI: <span style="color:' + color + '; font-size:22px; font-weight:700;">' + edpi + '</span> — <em style="color:' + color + '">' + msg + '</em>';
+}
+</script>
+</body>
+</html>
